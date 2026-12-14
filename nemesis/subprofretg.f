@@ -3013,19 +3013,21 @@ C        Calculate gradient numerically as it's just too hard otherwise
           XDEEP = EXP(XN(NXTEMP+1))
           XFSH  = EXP(XN(NXTEMP+2))
           PKNEE = EXP(XN(NXTEMP+3))
+          
+          IF(ITEST.GT.1)THEN
+            DX=0.05*XN(NXTEMP+ITEST-1) 
 
-          DX=0.05*XN(NXTEMP+ITEST-1) 
+            IF(DX.EQ.0.)DX=0.1
 
-          IF(DX.EQ.0.)DX=0.1
-
-          IF(ITEST.EQ.2)THEN
-            XDEEP=EXP(XN(NXTEMP+1)+DX)
-          ENDIF
-          IF(ITEST.EQ.3)THEN
-            XFSH  = EXP(XN(NXTEMP+2)+DX)
-          ENDIF
-          IF(ITEST.EQ.4)THEN
-            PKNEE = EXP(XN(NXTEMP+3)+DX)
+            IF(ITEST.EQ.2)THEN
+              XDEEP=EXP(XN(NXTEMP+1)+DX)
+            ENDIF
+            IF(ITEST.EQ.3)THEN
+              XFSH  = EXP(XN(NXTEMP+2)+DX)
+            ENDIF
+            IF(ITEST.EQ.4)THEN
+              PKNEE = EXP(XN(NXTEMP+3)+DX)
+            ENDIF
           ENDIF
 
 
